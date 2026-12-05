@@ -1,0 +1,15 @@
+# Endereços do site antigo de torcedor do São Paulo (WordPress em /spfc/ 2013-2014 e /tricolor/ 2015),
+# vistos nos sitemaps antigos do Search Console. Redirecionam para a seção equivalente do site novo.
+/spfc/category/historia/*   /historia/   301
+/spfc/historia/*            /historia/   301
+/spfc/historia              /historia/   301
+/spfc/category/noticias/*   /noticias/   301
+/spfc/noticias/*            /noticias/   301
+/spfc/noticias              /noticias/   301
+/spfc/category/campeonatos/* /historia/  301
+/spfc/campeonatos/*         /historia/   301
+/spfc/campeonatos           /historia/   301
+/spfc/*                     /            301
+/spfc                       /            301
+/tricolor/*                 /            301
+/tricolor                   /            301
