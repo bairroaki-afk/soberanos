@@ -11,7 +11,7 @@ export const SITE = {
   adsenseClient: 'ca-pub-3241057099489363',
   adsenseSlots: { topo: '', meio: '', fim: '' } as Record<'topo' | 'meio' | 'fim', string>,
   googleVerificacao: '',
-  bingVerificacao: '',
+  bingVerificacao: '3EF541E06178D3B46109DD1BE8CEF34D',
   gaId: 'GTM-PZNTFLZS', // Tag do Google (GA4) criada em 05/12/2026
 };
 
