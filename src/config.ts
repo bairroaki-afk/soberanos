@@ -1,0 +1,36 @@
+// Configuração central do site.
+export const SITE = {
+  name: 'Soberanos',
+  url: 'https://soberanos.com.br',
+  description:
+    'Site de torcedor do São Paulo: como escolher a camisa, presentes para são-paulino, guia do Morumbis, história do Soberano e vitrine com links da Shopee.',
+  locale: 'pt_BR',
+  lang: 'pt-BR',
+  email: 'contato@soberanos.com.br',
+  // Mesma conta do AdSense do Brasil Viagem. O site precisa ser adicionado e aprovado no painel do AdSense.
+  adsenseClient: 'ca-pub-3241057099489363',
+  adsenseSlots: { topo: '', meio: '', fim: '' } as Record<'topo' | 'meio' | 'fim', string>,
+  googleVerificacao: '',
+  bingVerificacao: '',
+  gaId: '',
+};
+
+export const AUTOR = {
+  nome: 'Flávio Cerqueira',
+};
+
+// Temas do site (1º nível da URL)
+export const TEMAS: Record<string, { nome: string; icone: string; resumo: string }> = {
+  camisas: { nome: 'Camisas e roupas', icone: '👕', resumo: 'Modelos, tamanhos, original x réplica e como não cair em golpe.' },
+  presentes: { nome: 'Presentes', icone: '🎁', resumo: 'Ideias de presente para são-paulino por faixa de preço e idade.' },
+  estadio: { nome: 'Ir ao estádio', icone: '🏟️', resumo: 'Como chegar ao Morumbis, ingressos, setores e o que levar.' },
+  historia: { nome: 'História e títulos', icone: '🏆', resumo: 'Títulos, ídolos, apelidos e momentos que marcaram o tricolor.' },
+};
+
+export const MENU = [
+  { nome: 'Loja', href: '/loja/' },
+  { nome: 'Camisas', href: '/camisas/' },
+  { nome: 'Presentes', href: '/presentes/' },
+  { nome: 'História', href: '/historia/' },
+  { nome: 'Todos os guias', href: '/guias/' },
+];

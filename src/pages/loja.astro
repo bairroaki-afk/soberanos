@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import CartaoProduto from '../components/CartaoProduto.astro';
+import { CATEGORIAS, produtosDa, type Categoria } from '../data/produtos';
+const cats = Object.keys(CATEGORIAS) as Categoria[];
+---
+<Base title="Loja do torcedor são-paulino" description="Camisas, jaquetas, bonés e canecas do São Paulo selecionados na Shopee. Veja o preço atualizado direto na loja." largo>
+  <h1 class="text-[28px] font-extrabold leading-tight text-slate-900 sm:text-[36px]">Loja do torcedor são-paulino</h1>
+  <p class="mt-2 max-w-2xl text-lg text-slate-600">
+    Seleção de produtos do São Paulo vendidos na Shopee. Ao clicar, você vai para o anúncio, onde estão o preço do dia,
+    os tamanhos, o prazo de entrega e a avaliação do vendedor.
+  </p>
+  <p class="mt-3 max-w-2xl rounded-xl bg-marca-clara px-4 py-3 text-[14.5px] text-slate-700">
+    O Soberanos é um site de torcedor: não vende nada e não é a loja oficial do clube. Os links são de afiliado; se você
+    comprar por eles, o site pode receber comissão, sem custo extra. Antes de comprar uma camisa, leia
+    <a href="/camisas/camisa-do-sao-paulo-original/" class="font-semibold text-marca underline">como saber se a camisa é original</a>.
+  </p>
+  <nav class="mt-6 flex flex-wrap gap-2" aria-label="Categorias">
+    {cats.map((c) => <a href={`#${c}`} class="rounded-full border border-slate-300 px-4 py-2 text-[15px] font-medium hover:border-marca hover:text-marca">{CATEGORIAS[c]}</a>)}
+  </nav>
+  {cats.map((c) => (
+    <section id={c} class="mt-10 scroll-mt-20">
+      <h2 class="mb-4 text-2xl font-bold text-slate-900">{CATEGORIAS[c]}</h2>
+      <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        {produtosDa(c).map(([, p]) => <CartaoProduto p={p} />)}
+      </ul>
+    </section>
+  ))}
+</Base>

@@ -1,0 +1,16 @@
+---
+// Uso no MDX: <Produtos itens={['camisa-stencil-branca', 'bone-oficial']} titulo="..." />
+import { PRODUTOS } from '../../data/produtos';
+import CartaoProduto from '../CartaoProduto.astro';
+interface Props { itens: string[]; titulo?: string }
+const { itens, titulo = 'Onde comprar' } = Astro.props;
+for (const id of itens) if (!PRODUTOS[id]) throw new Error(`Produto desconhecido em <Produtos>: ${id}`);
+---
+<aside class="not-prose my-8 rounded-2xl border border-slate-200 bg-fundo p-4 sm:p-5" aria-label="Links de afiliado">
+  <p class="mb-1 text-[11px] uppercase tracking-wider text-slate-400">Links de afiliado</p>
+  <p class="mb-3 font-bold text-slate-900">{titulo}</p>
+  <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+    {itens.map((id) => <CartaoProduto p={PRODUTOS[id]} />)}
+  </ul>
+  <p class="mt-3 text-xs text-slate-500">Se você comprar por esses links, o site pode receber uma comissão da Shopee, sem custo extra para você. Preço, tamanho, prazo e troca são do vendedor: confira no anúncio.</p>
+</aside>

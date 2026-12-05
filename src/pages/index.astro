@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import ListaGuias from '../components/ListaGuias.astro';
+import { todosGuias } from '../lib/guias';
+import { SITE, TEMAS } from '../config';
+import CartaoProduto from '../components/CartaoProduto.astro';
+import { PRODUTOS } from '../data/produtos';
+const destaques = ['camisa-stencil-branca', 'camisa-change-preta', 'camisa-retro-tokyo-1993', 'jaqueta-corta-vento-preta', 'bone-supercap-bordado', 'caneca-tricolor', 'camisa-stencil-infantil', 'camisa-feminina-rosa'].map((id) => PRODUTOS[id]);
+
+const guias = await todosGuias();
+const contagem = (t: string) => guias.filter((g) => g.data.tema === t).length;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    url: `${SITE.url}/`,
+    inLanguage: 'pt-BR',
+    potentialAction: { '@type': 'SearchAction', target: `${SITE.url}/busca/?q={q}`, 'query-input': 'required name=q' },
+  },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: `${SITE.url}/`, logo: `${SITE.url}/favicon.svg` },
+];
+---
+<Base title="Soberanos: guia e loja do torcedor são-paulino" description={SITE.description} jsonLd={jsonLd}>
+  <section class="mb-10 rounded-3xl bg-gradient-to-br from-marca-escura to-marca px-5 py-8 text-white sm:px-8 sm:py-12">
+    <h1 class="text-[28px] font-extrabold leading-tight sm:text-[40px]">O guia do torcedor são-paulino</h1>
+    <p class="mt-3 max-w-xl text-[17px] text-red-100">
+      Qual camisa comprar, que presente dar, como ir ao Morumbis e por que o tricolor é chamado de Soberano. Site de
+      torcedor, sem ligação com o clube.
+    </p>
+    <form action="/busca/" method="get" class="mt-6 flex max-w-xl gap-2" role="search">
+      <label for="q" class="sr-only">O que você quer saber?</label>
+      <input id="q" name="q" type="search" placeholder="Ex.: camisa original, Morumbis..." class="min-w-0 flex-1 rounded-xl px-4 py-3 text-slate-900" />
+      <button class="rounded-xl bg-cta px-5 py-3 font-bold text-white hover:bg-cta-escura">Buscar</button>
+    </form>
+  </section>
+
+  <div class="mb-4 flex items-end justify-between gap-3">
+    <h2 class="text-2xl font-bold text-slate-900">Na vitrine</h2>
+    <a href="/loja/" class="text-[15px] font-semibold text-marca hover:underline">Ver a loja toda →</a>
+  </div>
+  <ul class="mb-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+    {destaques.map((p) => <CartaoProduto p={p} />)}
+  </ul>
+  <p class="mb-12 text-xs text-slate-500">Links de afiliado da Shopee: o site pode receber comissão, sem custo extra para você.</p>
+
+  <h2 class="mb-4 text-2xl font-bold text-slate-900">Escolha um assunto</h2>
+  <ul class="mb-12 grid gap-3 sm:grid-cols-2">
+    {Object.entries(TEMAS).map(([k, t]) => (
+      <li>
+        {contagem(k) > 0 ? (
+          <a href={`/${k}/`} class="flex h-full gap-3 rounded-2xl border border-slate-200 p-4 transition hover:border-marca hover:shadow-md">
+            <span class="text-3xl" aria-hidden="true">{t.icone}</span>
+            <span><span class="block font-bold text-slate-900">{t.nome}</span><span class="text-[15px] text-slate-600">{t.resumo}</span></span>
+          </a>
+        ) : (
+          <div class="flex h-full gap-3 rounded-2xl border border-dashed border-slate-200 p-4 text-slate-400">
+            <span class="text-3xl grayscale" aria-hidden="true">{t.icone}</span>
+            <span><span class="block font-bold">{t.nome}</span><span class="text-[15px]">Guias em preparação.</span></span>
+          </div>
+        )}
+      </li>
+    ))}
+  </ul>
+
+  {guias.length > 0 && (
+    <>
+      <h2 class="mb-4 text-2xl font-bold text-slate-900">Guias mais recentes</h2>
+      <ListaGuias guias={guias.slice(0, 8)} />
+    </>
+  )}
+</Base>

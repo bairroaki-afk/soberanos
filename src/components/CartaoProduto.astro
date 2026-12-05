@@ -1,0 +1,15 @@
+---
+import type { Produto } from '../data/produtos';
+interface Props { p: Produto }
+const { p } = Astro.props;
+---
+<li class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:shadow-md">
+  <a href={p.url} rel="sponsored nofollow noopener" target="_blank" class="block aspect-square bg-slate-50">
+    <img src={p.img} alt={p.nome} loading="lazy" width="300" height="300" class="h-full w-full object-cover" referrerpolicy="no-referrer" />
+  </a>
+  <div class="flex flex-1 flex-col p-3">
+    <p class="text-[15px] font-semibold leading-snug text-slate-900">{p.nome}</p>
+    {p.nota && <p class="mt-1 text-[13.5px] leading-snug text-slate-600">{p.nota}</p>}
+    <a href={p.url} rel="sponsored nofollow noopener" target="_blank" class="mt-auto block rounded-xl bg-cta px-3 py-2 text-center text-[14.5px] font-bold text-white hover:bg-cta-escura">Ver preço na Shopee</a>
+  </div>
+</li>

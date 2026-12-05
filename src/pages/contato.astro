@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base title="Contato" description="Fale com o Soberanos: correções, sugestões de guias e pedidos sobre dados pessoais.">
+  <div class="prose prose-slate max-w-none prose-a:text-marca">
+    <h1>Contato</h1>
+    <p>Escreva para <a href={`mailto:${SITE.email}`}>{SITE.email}</a> para:</p>
+    <ul>
+      <li>apontar uma informação desatualizada (diga a página e o que mudou);</li>
+      <li>sugerir um guia novo;</li>
+      <li>fazer pedidos sobre seus dados pessoais (LGPD).</li>
+    </ul>
+    <p>O site não vende produtos nem ingressos e não tem ligação com o São Paulo FC. Dúvidas sobre pedido, entrega ou troca devem ir para o vendedor na Shopee.</p>
+  </div>
+</Base>
