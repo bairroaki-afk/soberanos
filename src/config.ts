@@ -12,7 +12,7 @@ export const SITE = {
   adsenseSlots: { topo: '', meio: '', fim: '' } as Record<'topo' | 'meio' | 'fim', string>,
   googleVerificacao: '',
   bingVerificacao: '',
-  gaId: '',
+  gaId: 'GTM-PZNTFLZS', // Tag do Google (GA4) criada em 05/12/2026
 };
 
 export const AUTOR = {
