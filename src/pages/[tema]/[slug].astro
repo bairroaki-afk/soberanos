@@ -31,7 +31,7 @@ const relacionados = todos
 const jsonLd = [
   {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': d.tema === 'noticias' ? 'NewsArticle' : 'Article',
     headline: titulo,
     description: d.description,
     datePublished: d.publicadoEm.toISOString(),
@@ -50,11 +50,13 @@ const jsonLd = [
       { '@type': 'ListItem', position: 3, name: titulo, item: url },
     ],
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.pergunta, acceptedAnswer: { '@type': 'Answer', text: f.resposta } })),
-  },
+  ...(d.faq.length
+    ? [{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.pergunta, acceptedAnswer: { '@type': 'Answer', text: f.resposta } })),
+      }]
+    : []),
 ];
 ---
 <Base title={d.title} description={d.description} type="article" jsonLd={jsonLd} largo>
@@ -92,7 +94,7 @@ const jsonLd = [
           <Content components={{ Dica, Produtos }} />
         </div>
         <Anuncio posicao="meio" />
-        <section class="mt-10">
+        {d.faq.length > 0 && <section class="mt-10">
           <h2 class="mb-4 text-2xl font-bold text-slate-900">Perguntas frequentes</h2>
           <div class="divide-y divide-slate-200 rounded-2xl border border-slate-200">
             {d.faq.map((f) => (
@@ -102,7 +104,7 @@ const jsonLd = [
               </details>
             ))}
           </div>
-        </section>
+        </section>}
         {d.fontes.length > 0 && (
           <section class="mt-8 rounded-2xl border border-slate-200 p-4">
             <h2 class="mb-2 text-lg font-bold text-slate-900">Fontes consultadas</h2>

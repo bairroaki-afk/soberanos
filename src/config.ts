@@ -24,10 +24,12 @@ export const TEMAS: Record<string, { nome: string; icone: string; resumo: string
   camisas: { nome: 'Camisas e roupas', icone: '👕', resumo: 'Modelos, tamanhos, original x réplica e como não cair em golpe.' },
   presentes: { nome: 'Presentes', icone: '🎁', resumo: 'Ideias de presente para são-paulino por faixa de preço e idade.' },
   estadio: { nome: 'Ir ao estádio', icone: '🏟️', resumo: 'Como chegar ao Morumbis, ingressos, setores e o que levar.' },
+  noticias: { nome: 'Notícias', icone: '📰', resumo: 'Jogos que decidem a temporada, mercado da bola e movimentações do elenco.' },
   historia: { nome: 'História e títulos', icone: '🏆', resumo: 'Títulos, ídolos, apelidos e momentos que marcaram o tricolor.' },
 };
 
 export const MENU = [
+  { nome: 'Notícias', href: '/noticias/' },
   { nome: 'Loja', href: '/loja/' },
   { nome: 'Camisas', href: '/camisas/' },
   { nome: 'Presentes', href: '/presentes/' },

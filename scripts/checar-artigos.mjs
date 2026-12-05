@@ -22,12 +22,16 @@ for (const arq of arquivos) {
   const [, fm = '', ...resto] = txt.split(/^---$/m);
   const corpo = resto.join('---');
   const problemas = [];
+  // Notícias (content/noticias): texto mais curto, sem tabela/FAQ obrigatórios, mas com fontes.
+  const noticia = /[\\/]noticias[\\/]/.test(arq);
   const palavras = corpo.split(/\s+/).filter(Boolean).length;
-  if (palavras < MIN_PALAVRAS) problemas.push(`${palavras} palavras (mínimo ${MIN_PALAVRAS})`);
-  if (!/^\|.+\|\s*$/m.test(corpo)) problemas.push('sem tabela');
+  const min = noticia ? 350 : MIN_PALAVRAS;
+  if (palavras < min) problemas.push(`${palavras} palavras (mínimo ${min})`);
+  if (!noticia && !/^\|.+\|\s*$/m.test(corpo)) problemas.push('sem tabela');
   if (!/^\s*(-|\d+\.)\s+/m.test(corpo)) problemas.push('sem lista');
   const faqs = (fm.match(/- pergunta:/g) ?? []).length;
-  if (faqs < 4) problemas.push(`${faqs} perguntas no FAQ (mínimo 4)`);
+  if (!noticia && faqs < 4) problemas.push(`${faqs} perguntas no FAQ (mínimo 4)`);
+  if (noticia && !/^fontes:\s*\n\s*- nome:/m.test(fm)) problemas.push('notícia sem fontes');
   const title = fm.match(/^title:\s*"?(.*?)"?\s*$/m)?.[1] ?? '';
   const desc = fm.match(/^description:\s*"?(.*?)"?\s*$/m)?.[1] ?? '';
   if (title.length > 60) problemas.push(`title com ${title.length} caracteres`);

@@ -18,7 +18,8 @@ const guias = defineCollection({
     fontes: z.array(z.object({ nome: z.string(), url: z.string().url() })).default([]),
     publicadoEm: z.coerce.date(),
     atualizadoEm: z.coerce.date().optional(),
-    faq: z.array(z.object({ pergunta: z.string(), resposta: z.string() })).min(4),
+    // Guias: mínimo 4 (cobrado em scripts/checar-artigos.mjs). Notícias: opcional.
+    faq: z.array(z.object({ pergunta: z.string(), resposta: z.string() })).default([]),
     draft: z.boolean().default(false),
   }),
 });
